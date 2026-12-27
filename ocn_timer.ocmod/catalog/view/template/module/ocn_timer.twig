@@ -1,0 +1,6 @@
+<aside class="ocn-timer border rounded p-3 d-flex gap-3 flex-wrap align-items-center mb-3">
+  {% set item = entries|first %}
+  <strong>{% if item.link %}<a href="{{ item.link|e }}">{{ item.title|e }}</a>{% else %}{{ item.title|e }}{% endif %}</strong>
+  <time class="fs-4 ms-auto" style="font-variant-numeric:tabular-nums" data-seconds="{{ item.seconds }}" data-days="{{ text_days|e }}">{{ item.value|e }} UTC</time>
+</aside>
+<script src="extension/ocn_timer/catalog/view/javascript/timer.js" defer></script>

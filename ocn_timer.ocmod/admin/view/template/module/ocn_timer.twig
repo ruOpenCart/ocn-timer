@@ -1,0 +1,54 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  {{ ocn_notice }}
+  <div class="page-header">
+    <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <h1>{{ heading_title }}</h1>
+      <a href="{{ back }}" class="btn btn-light"><i class="fa-solid fa-arrow-left"></i> {{ button_back }}</a>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <form class="card" action="{{ save }}" method="post" data-oc-toggle="ajax" data-rule-editor>
+      <div class="card-header">
+        <nav class="nav nav-pills gap-1" aria-label="{{ heading_title }}">
+          <button type="button" class="nav-link active" data-pane="rule" aria-controls="rule" aria-pressed="true">{{ tab_general }}</button>
+          {% if can_modify %}
+            <button type="button" class="nav-link" data-pane="history" aria-controls="history" aria-pressed="false">{{ tab_settings_history }}</button>
+            <button type="button" class="nav-link" data-pane="backups" aria-controls="backups" aria-pressed="false">{{ tab_settings_backups }}</button>
+          {% endif %}
+          <button type="button" class="nav-link" data-pane="version" aria-controls="version" aria-pressed="false">{{ tab_version }}</button>
+        </nav>
+      </div>
+      <div class="card-body">
+        <section id="rule" data-rule-panel>
+          <p class="alert alert-info">{{ text_help }}</p>
+          <fieldset {% if not can_modify %}disabled{% endif %}>
+            <div class="form-check form-switch mb-3">
+              <input type="hidden" name="module_ocn_timer_status" value="0"/>
+              <input class="form-check-input" type="checkbox" role="switch" id="input-status" name="module_ocn_timer_status" value="1"{% if status %} checked{% endif %}/>
+              <label for="input-status" class="form-check-label">{{ entry_status }}</label>
+            </div>
+            {% for i in 0..0 %}
+              <div class="row g-2 mb-3">
+                {% for field in ['title','value','link'] %}
+                  <label class="col-md-4">{{ _context['entry_' ~ field] }}
+                    <input class="form-control" type="{{ field == 'value' ? 'datetime-local' : (field == 'link' ? 'url' : 'text') }}" name="module_ocn_timer_entries[{{ i }}][{{ field }}]" value="{{ entries[i][field]|default('')|e('html_attr') }}"/>
+                  </label>
+                {% endfor %}
+              </div>
+            {% endfor %}
+            {% if can_modify %}<button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> {{ button_save }}</button>{% endif %}
+          </fieldset>
+        </section>
+        {% if can_modify %}
+          <section id="history" data-rule-panel data-settings-history data-kind="timer" data-url="{{ history_url }}" data-id="0" data-labels="{{ history_labels|escape('html_attr') }}" hidden></section>
+          <section id="backups" data-rule-panel data-settings-backups hidden></section>
+        {% endif %}
+        <section id="version" data-rule-panel hidden>{{ version_panel }}</section>
+      </div>
+    </form>
+  </div>
+</div>
+{% if can_modify %}<script src="../extension/ocn_timer/admin/view/javascript/kit/settings-history.js" defer></script>{% endif %}
+<script src="../extension/ocn_timer/admin/view/javascript/editor.js" defer></script>
+{{ footer }}
