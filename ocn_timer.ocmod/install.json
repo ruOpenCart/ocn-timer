@@ -2,7 +2,8 @@
   "name": "OCN: Promotion timer",
   "description": "Укажите дату и время окончания в UTC. После окончания таймер исчезнет. Цены и сроки скидок задаются отдельно.",
   "code": "ocn_timer",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-rc.1",
+  "ocn_schema": {"format": 1, "from": ["1.0.0-beta.1"], "tables": []},
   "author": "OCN",
   "link": "https://github.com/ruOpenCart/ocn-timer",
   "compatibility": {
